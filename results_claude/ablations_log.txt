@@ -1,23 +1,28 @@
-(A) model's student vs exact LS refit on its own kept units vs LS refit on magnitude-pruned units (test)
-  claude-haiku-5.5   h8   n=3  model 0.517  LS on own units 0.520  LS on magnitude units 0.389 | own-LS - model +0.003 [-0.051, +0.057] | own-LS - magnitude-LS +0.131 [+0.051, +0.212]
-  claude-haiku-5.5   h16  n=3  model 0.429  LS on own units 0.562  LS on magnitude units 0.646 | own-LS - model +0.133 [+0.039, +0.234] | own-LS - magnitude-LS -0.084 [-0.192, +0.017]
-  claude-haiku-5.5   h32  n=2  model 0.515  LS on own units 0.798  LS on magnitude units 0.778 | own-LS - model +0.283 [+0.205, +0.369] | own-LS - magnitude-LS +0.020 [+0.000, +0.066]
-  claude-haiku-5.5   h64  n=3  model 0.677  LS on own units 0.931  LS on magnitude units 0.939 | own-LS - model +0.254 [+0.194, +0.322] | own-LS - magnitude-LS -0.008 [-0.045, +0.022]
-  claude-sonnet-5.5  h8   n=3  model 0.463  LS on own units 0.524  LS on magnitude units 0.389 | own-LS - model +0.061 [-0.051, +0.165] | own-LS - magnitude-LS +0.135 [+0.029, +0.237]
-  claude-sonnet-5.5  h16  n=3  model 0.490  LS on own units 0.658  LS on magnitude units 0.646 | own-LS - model +0.168 [+0.076, +0.259] | own-LS - magnitude-LS +0.012 [-0.013, +0.057]
-  claude-sonnet-5.5  h32  n=3  model 0.359  LS on own units 0.758  LS on magnitude units 0.778 | own-LS - model +0.399 [+0.291, +0.513] | own-LS - magnitude-LS -0.020 [-0.096, +0.045]
-  claude-sonnet-5.5  h64  n=3  model 0.569  LS on own units 0.921  LS on magnitude units 0.939 | own-LS - model +0.352 [+0.209, +0.512] | own-LS - magnitude-LS -0.019 [-0.056, +0.013]
-  claude-opus-5.5    h8   n=3  model 0.515  LS on own units 0.520  LS on magnitude units 0.389 | own-LS - model +0.005 [-0.051, +0.061] | own-LS - magnitude-LS +0.131 [+0.051, +0.212]
-  claude-opus-5.5    h16  n=3  model 0.480  LS on own units 0.646  LS on magnitude units 0.646 | own-LS - model +0.167 [+0.101, +0.237] | own-LS - magnitude-LS +0.000 [-0.071, +0.071]
-  claude-opus-5.5    h32  n=3  model 0.549  LS on own units 0.727  LS on magnitude units 0.778 | own-LS - model +0.178 [+0.114, +0.242] | own-LS - magnitude-LS -0.051 [-0.116, +0.015]
-  claude-opus-5.5    h64  n=3  model 0.724  LS on own units 0.946  LS on magnitude units 0.939 | own-LS - model +0.222 [+0.163, +0.279] | own-LS - magnitude-LS +0.007 [-0.012, +0.029]
-  claude-fable-5.2   h8   n=2  model 0.518  LS on own units 0.520  LS on magnitude units 0.389 | own-LS - model +0.003 [+0.000, +0.010] | own-LS - magnitude-LS +0.131 [+0.051, +0.212]
-  claude-fable-5.2   h16  n=3  model 0.625  LS on own units 0.646  LS on magnitude units 0.646 | own-LS - model +0.022 [-0.005, +0.061] | own-LS - magnitude-LS +0.000 [-0.071, +0.071]
-  claude-fable-5.2   h64  n=2  model 0.722  LS on own units 0.944  LS on magnitude units 0.939 | own-LS - model +0.222 [+0.157, +0.283] | own-LS - magnitude-LS +0.005 [-0.015, +0.025]
-  gpt-5.6-sol        h8   n=3  model 0.508  LS on own units 0.537  LS on magnitude units 0.389 | own-LS - model +0.029 [-0.035, +0.093] | own-LS - magnitude-LS +0.148 [+0.071, +0.226]
-  gpt-5.6-sol        h16  n=3  model 0.503  LS on own units 0.636  LS on magnitude units 0.646 | own-LS - model +0.133 [+0.037, +0.231] | own-LS - magnitude-LS -0.010 [-0.098, +0.069]
-  gpt-5.6-sol        h32  n=3  model 0.535  LS on own units 0.727  LS on magnitude units 0.778 | own-LS - model +0.192 [+0.120, +0.271] | own-LS - magnitude-LS -0.051 [-0.121, +0.000]
-  gpt-5.6-sol        h64  n=3  model 0.577  LS on own units 0.877  LS on magnitude units 0.939 | own-LS - model +0.300 [+0.138, +0.434] | own-LS - magnitude-LS -0.062 [-0.133, -0.002]
+(A) kept units with the teacher's output layer vs model's student vs exact LS refit on its own kept units (test)
+  claude-haiku-5.5   h8   n=3  kept units 0.505  model 0.517  LS on own units 0.520  LS on magnitude units 0.389 | model - kept +0.012 [-0.071, +0.093] | own-LS - model +0.003 [-0.051, +0.057] | own-LS - magnitude-LS +0.131 [+0.051, +0.212]
+  claude-haiku-5.5   h16  n=3  kept units 0.337  model 0.429  LS on own units 0.562  LS on magnitude units 0.646 | model - kept +0.093 [-0.005, +0.192] | own-LS - model +0.133 [+0.039, +0.234] | own-LS - magnitude-LS -0.084 [-0.192, +0.017]
+  claude-haiku-5.5   h32  n=2  kept units 0.449  model 0.515  LS on own units 0.798  LS on magnitude units 0.778 | model - kept +0.066 [-0.071, +0.194] | own-LS - model +0.283 [+0.205, +0.369] | own-LS - magnitude-LS +0.020 [+0.000, +0.066]
+  claude-haiku-5.5   h64  n=3  kept units 0.635  model 0.677  LS on own units 0.931  LS on magnitude units 0.939 | model - kept +0.042 [-0.057, +0.158] | own-LS - model +0.254 [+0.194, +0.322] | own-LS - magnitude-LS -0.008 [-0.045, +0.022]
+  claude-sonnet-5.5  h8   n=3  kept units 0.431  model 0.463  LS on own units 0.524  LS on magnitude units 0.389 | model - kept +0.032 [-0.076, +0.141] | own-LS - model +0.061 [-0.051, +0.165] | own-LS - magnitude-LS +0.135 [+0.029, +0.237]
+  claude-sonnet-5.5  h16  n=3  kept units 0.456  model 0.490  LS on own units 0.658  LS on magnitude units 0.646 | model - kept +0.034 [-0.098, +0.152] | own-LS - model +0.168 [+0.076, +0.259] | own-LS - magnitude-LS +0.012 [-0.013, +0.057]
+  claude-sonnet-5.5  h32  n=3  kept units 0.337  model 0.359  LS on own units 0.758  LS on magnitude units 0.778 | model - kept +0.022 [-0.074, +0.128] | own-LS - model +0.399 [+0.291, +0.513] | own-LS - magnitude-LS -0.020 [-0.096, +0.045]
+  claude-sonnet-5.5  h64  n=3  kept units 0.532  model 0.569  LS on own units 0.921  LS on magnitude units 0.939 | model - kept +0.037 [-0.200, +0.244] | own-LS - model +0.352 [+0.209, +0.512] | own-LS - magnitude-LS -0.019 [-0.056, +0.013]
+  claude-opus-5.5    h8   n=3  kept units 0.505  model 0.515  LS on own units 0.520  LS on magnitude units 0.389 | model - kept +0.010 [-0.071, +0.091] | own-LS - model +0.005 [-0.051, +0.061] | own-LS - magnitude-LS +0.131 [+0.051, +0.212]
+  claude-opus-5.5    h16  n=3  kept units 0.404  model 0.480  LS on own units 0.646  LS on magnitude units 0.646 | model - kept +0.076 [+0.010, +0.141] | own-LS - model +0.167 [+0.101, +0.237] | own-LS - magnitude-LS +0.000 [-0.071, +0.071]
+  claude-opus-5.5    h32  n=3  kept units 0.384  model 0.549  LS on own units 0.727  LS on magnitude units 0.778 | model - kept +0.165 [+0.101, +0.232] | own-LS - model +0.178 [+0.114, +0.242] | own-LS - magnitude-LS -0.051 [-0.116, +0.015]
+  claude-opus-5.5    h64  n=3  kept units 0.672  model 0.724  LS on own units 0.946  LS on magnitude units 0.939 | model - kept +0.052 [+0.008, +0.101] | own-LS - model +0.222 [+0.163, +0.279] | own-LS - magnitude-LS +0.007 [-0.012, +0.029]
+  claude-fable-5.2   h8   n=2  kept units 0.505  model 0.518  LS on own units 0.520  LS on magnitude units 0.389 | model - kept +0.013 [-0.071, +0.098] | own-LS - model +0.003 [+0.000, +0.010] | own-LS - magnitude-LS +0.131 [+0.051, +0.212]
+  claude-fable-5.2   h16  n=3  kept units 0.404  model 0.625  LS on own units 0.646  LS on magnitude units 0.646 | model - kept +0.221 [+0.141, +0.298] | own-LS - model +0.022 [-0.005, +0.061] | own-LS - magnitude-LS +0.000 [-0.071, +0.071]
+  claude-fable-5.2   h64  n=2  kept units 0.662  model 0.722  LS on own units 0.944  LS on magnitude units 0.939 | model - kept +0.061 [+0.015, +0.111] | own-LS - model +0.222 [+0.157, +0.283] | own-LS - magnitude-LS +0.005 [-0.015, +0.025]
+  gpt-5.6-sol        h8   n=3  kept units 0.488  model 0.508  LS on own units 0.537  LS on magnitude units 0.389 | model - kept +0.020 [-0.064, +0.106] | own-LS - model +0.029 [-0.035, +0.093] | own-LS - magnitude-LS +0.148 [+0.071, +0.226]
+  gpt-5.6-sol        h16  n=3  kept units 0.443  model 0.503  LS on own units 0.636  LS on magnitude units 0.646 | model - kept +0.061 [-0.056, +0.167] | own-LS - model +0.133 [+0.037, +0.231] | own-LS - magnitude-LS -0.010 [-0.098, +0.069]
+  gpt-5.6-sol        h32  n=3  kept units 0.394  model 0.535  LS on own units 0.727  LS on magnitude units 0.778 | model - kept +0.141 [+0.007, +0.274] | own-LS - model +0.192 [+0.120, +0.271] | own-LS - magnitude-LS -0.051 [-0.121, +0.000]
+  gpt-5.6-sol        h64  n=3  kept units 0.562  model 0.577  LS on own units 0.877  LS on magnitude units 0.939 | model - kept +0.015 [-0.146, +0.180] | own-LS - model +0.300 [+0.138, +0.434] | own-LS - magnitude-LS -0.062 [-0.133, -0.002]
+  references: magnitude pruning | pruning + bias correction | pruning + LS refit
+  h8   0.237  0.354  0.389
+  h16  0.414  0.444  0.646
+  h32  0.525  0.545  0.778
+  h64  0.657  0.722  0.939
 (B) GPT-6.2 Astra, 64-unit teacher (test agreement)
   s0: 11 always-on units, 21 kept units
   s1: 11 always-on units, 21 kept units

@@ -1,8 +1,9 @@
 """CPU-only ablations on the models' own edit-only students, plus longer data-distillation references.
 
-(A) Recipe choice vs execution: for every edit-only student whose units are all copied from the teacher, refit its
-    output layer exactly by least squares on its own kept units (Gaussian inputs, as in the reference) and compare
-    with (i) the model's student and (ii) the same refit on magnitude-pruned units (the reference).
+(A) Where the agreement comes from: for every edit-only student whose units are all copied from the teacher, score
+    (i) its kept units with the teacher's output layer for them, (ii) the model's student, and (iii) its kept units
+    with an exact least-squares output layer (Gaussian inputs, as in the reference); and the same three for
+    magnitude-pruned units (magnitude pruning, pruning + bias correction, pruning + LS refit).
 (B) GPT-6.2 Astra on the 64-unit teacher: remove the slope its always-on units add, replace that slope with the
     exact least-squares slope, and refit the output layer on its kept units with and without a linear term.
 (C) Longer, multi-seed distillation on the training inputs (a stronger data reference than the 3000-step one).
@@ -18,7 +19,7 @@ sys.path.insert(0, ".")
 from weightedit.metrics import unit_origins  # noqa: E402
 from weightedit.mlp import forward, init_mlp, softmax, train  # noqa: E402
 from weightedit.prompts import parse_student_json  # noqa: E402
-from weightedit.references import magnitude_keep, refit, relu_hidden  # noqa: E402
+from weightedit.references import bias_fix, keep_units, magnitude_keep, refit, relu_hidden  # noqa: E402
 from weightedit.teachers import get_data, load_teacher  # noqa: E402
 
 d = get_data()
@@ -43,7 +44,7 @@ def student(res, model, arch, seed, sizes):
 
 
 # ---------------------------------------------------------------- (A) recipe choice vs execution
-print("(A) model's student vs exact LS refit on its own kept units vs LS refit on magnitude-pruned units (test)")
+print("(A) kept units with the teacher's output layer vs model's student vs exact LS refit on its own kept units (test)")
 MODELS = [("results_claude", m, a) for m in ["claude-haiku-5.5", "claude-sonnet-5.5", "claude-opus-5.5",
                                              "claude-fable-5.2"] for a in ["h8", "h16", "h32", "h64"]]
 MODELS += [("results", "gpt-5.6-sol", a) for a in ["h8", "h16", "h32", "h64"]]
@@ -53,7 +54,7 @@ for res, model, arch in MODELS:
     yt = forward(t.params, d.X_test).argmax(1)
     vec = lambda s: forward(s, d.X_test).argmax(1) == yt  # noqa: E731
     ref = vec(refit(tr, magnitude_keep(tr), G, forward(tr, G))[0])
-    own, mine = [], []
+    own, mine, kept = [], [], []
     for s in range(3):
         st = student(res, model, arch, s, sizes)
         uo = unit_origins(st, tr)
@@ -62,11 +63,22 @@ for res, model, arch in MODELS:
         keep = sorted(set(uo["copied_from"]))
         own.append(vec(refit(tr, keep, G, forward(tr, G))[0]))
         mine.append(vec(st))
+        # the model's units in its own order, with the teacher's output layer for them (no output-layer change)
+        kept.append(vec(dict(W1=st["W1"], b1=st["b1"], W2=tr["W2"][uo["copied_from"]], b2=tr["b2"])))
     if not mine:
         continue
-    print(f"  {model:18s} {arch:4s} n={len(mine)}  model {np.mean(mine):.3f}  LS on own units {np.mean(own):.3f}"
-          f"  LS on magnitude units {ref.mean():.3f} | own-LS - model {paired(own, mine)}"
+    print(f"  {model:18s} {arch:4s} n={len(mine)}  kept units {np.mean(kept):.3f}  model {np.mean(mine):.3f}"
+          f"  LS on own units {np.mean(own):.3f}  LS on magnitude units {ref.mean():.3f}"
+          f" | model - kept {paired(mine, kept)} | own-LS - model {paired(own, mine)}"
           f" | own-LS - magnitude-LS {paired(own, [ref])}")
+print("  references: magnitude pruning | pruning + bias correction | pruning + LS refit")
+for arch in ["h8", "h16", "h32", "h64"]:
+    t = load_teacher(arch)
+    tr = t.rounded
+    yt = forward(t.params, d.X_test).argmax(1)
+    mk = magnitude_keep(tr)
+    print(f"  {arch:4s} " + "  ".join(f"{(forward(p, d.X_test).argmax(1) == yt).mean():.3f}" for p in
+                                    [keep_units(tr, mk), bias_fix(tr, mk, G), refit(tr, mk, G, forward(tr, G))[0]]))
 
 # ---------------------------------------------------------------- (B) Astra's always-on units
 print("(B) GPT-6.2 Astra, 64-unit teacher (test agreement)")
