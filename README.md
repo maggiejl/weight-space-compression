@@ -1,8 +1,7 @@
 # Can LLMs compress a network by reasoning about its weights?
 
-6.S978 final project. An LLM is given a trained teacher MLP's weights and must edit the weights of a student
-with **half the hidden units**, stored on disk, so that it makes the same predictions. We compare against magnitude pruning and
-standard distillation, and vary model capability, teacher size, and how much the harness lets the model do.
+An LLM is given a trained teacher MLP's weights and must edit the weights of a student
+with **half the hidden units**, stored on disk, so that it makes the same predictions. We compare against magnitude pruning and standard distillation, and vary model capability, teacher size, and how much the harness lets the model do.
 
 ## Setup
 
